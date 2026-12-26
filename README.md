@@ -32,9 +32,6 @@ individually or together based on your needs.
 Create a `.env` file in the root directory with the following variables:
 
 ```env
-# PostgresML Configuration
-POSTGRESML_USER=postgresml
-
 # PostgreSQL Configuration
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=your_postgres_password
@@ -148,7 +145,6 @@ docker-compose up -d nexus sonarqube
 Host:     localhost
 Port:     5434
 Database: postgresml
-Username: postgresml (from .env POSTGRESML_USER)
 ```
 
 Dashboard: http://localhost:8001
@@ -201,19 +197,6 @@ docker-compose up -d postgresml210
 
 The configuration in docker-compose.yml is equivalent to ``docker run -it -v postgresml_data:/var/lib/postgresql -p 5434:5432 -p 8001:8000 ghcr.io/postgresml/postgresml:2.10.0 sudo -u postgresml psql -d postgresml``.
 
-The container starts an interactive `psql` session as the user defined by `POSTGRESML_USER`. Because it uses a
-pseudo-TTY (`tty: true`), attach to it with:
-
-```bash
-docker attach postgresml210
-```
-
-Or open an independent psql session:
-
-```bash
-docker exec -it postgresml210 psql -U postgresml -d postgresml
-```
-
 ### Ports
 
 | Port (host) | Port (container) | Purpose              |
@@ -246,12 +229,6 @@ SELECT pgml.train(
 -- Run inference
 SELECT pgml.predict('my_model', ARRAY[1.0, 2.0, 3.0]);
 ```
-
-### Environment variable
-
-| Variable           | Default      | Description                                      |
-|--------------------|--------------|--------------------------------------------------|
-| `POSTGRESML_USER`  | `postgresml` | OS user used to run the initial `psql` command   |
 
 ### Persistent data
 
