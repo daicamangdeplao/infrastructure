@@ -9,9 +9,6 @@ services:
     ports:
       - "5434:5432"
       - "8001:8000"
-    stdin_open: true
-    tty: true
-    command: sudo -u ${POSTGRESML_USER} psql -d postgresml
 
   postgresql161:
     build:
