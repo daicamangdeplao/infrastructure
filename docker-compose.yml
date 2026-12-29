@@ -2,6 +2,7 @@ services:
 
   postgresml210:
     image: ghcr.io/postgresml/postgresml:2.10.0
+    command: sleep infinity
     container_name: postgresml210
     restart: always
     volumes:
